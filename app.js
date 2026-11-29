@@ -1,4 +1,4 @@
-// diary-release: 2026.11.21.3
+// diary-release: 2026.11.29.1
 var STORAGE_KEY = 'penang_timeline_diary';
 var TRASH_KEY = 'penang_timeline_trash';
 var trash=structuredClone(DiaryStore.snapshot.trash);
@@ -197,6 +197,13 @@ function updateEntryCount(filteredCount) {
 var TIMELINE_BATCH_SIZE = 30;
 var timelineView = { key: null, filtered: [], shown: 0 };
 var searchRenderTimer;
+// HH:MM the diary was written, shown only when it was written on the day it is about (a diary added later for an earlier day shows no time).
+function entryTime(entry) {
+  var ms=Number(entry.createdAt);if(!(ms>946684800000))return '';
+  var d=new Date(ms),pad=function(n){return String(n).padStart(2,'0');};
+  if(d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())!==entry.date)return '';
+  return pad(d.getHours())+':'+pad(d.getMinutes());
+}
 function timelineOrder(a,b) {
   var byDate = String(b.date).localeCompare(String(a.date));
   return byDate || (b.createdAt || 0) - (a.createdAt || 0) || String(a.id).localeCompare(String(b.id));
@@ -325,6 +332,9 @@ function appendTimelineBatch(batch) {
         var path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z');pin.appendChild(path);
         place.append(pin,document.createTextNode(entry.location.name||new URL(entry.location.url).hostname));card.appendChild(place);
       }
+      // The time it was written, small in the card's bottom-right corner, like a postmark.
+      var written=entryTime(entry);
+      if(written){var time=document.createElement('time');time.className='entry-time';time.dateTime=new Date(entry.createdAt).toISOString();time.textContent=written;time.setAttribute('aria-label','写于 '+written);card.classList.add('has-time');if(card.querySelector('.entry-location'))card.classList.add('has-place');card.appendChild(time);}
       row.appendChild(card);
       group.appendChild(row);
     });
