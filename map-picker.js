@@ -1,4 +1,4 @@
-// diary-release: 2026.11.21.3
+// diary-release: 2026.11.29.1
 /* Explicit, online-only map selection. No background geolocation or Worker calls. */
 (function(){
  'use strict';

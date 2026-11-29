@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>时间轴日记</title>
-<meta name="diary-version" content="2026.11.21.3">
+<meta name="diary-version" content="2026.11.29.1">
 <meta name="theme-color" content="#1B3A6B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="./leaflet.css">
@@ -535,6 +535,12 @@
   .sheet-photo-add:focus-visible,.sheet-photo-thumb:focus-visible { outline:2px solid #9BA495;outline-offset:1px; }
   .photo-footer #photo-remove { background:transparent;color:#927a73;font-size:12px; }
   .entry-location { display:flex;align-items:center;gap:6px;margin-top:14px;color:var(--text-hint);font-size:12px;line-height:1.6;text-decoration:none;overflow-wrap:anywhere; }
+  .entry-time { position:absolute;right:14px;bottom:9px;font-size:11px;line-height:1;letter-spacing:.04em;color:var(--text-hint);opacity:.85;font-variant-numeric:tabular-nums;pointer-events:none; }
+  .entry-card.has-time { padding-bottom:26px; }
+  .entry-card.has-time.has-place { padding-bottom:12px; }
+  .entry-card.has-place .entry-time { bottom:16px; }
+  .entry-card.has-time .entry-location { padding-right:44px; }
+  html[data-theme="ink"] .entry-time { font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;color:var(--ink-faint);letter-spacing:.08em; }
   .entry-location svg { width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5; }
   a.entry-location:focus-visible { outline:2px solid #9BA495;outline-offset:3px;border-radius:4px; }
   .entry-actions .attachment-icon { width:12px;height:12px; }
